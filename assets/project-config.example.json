@@ -23,9 +23,13 @@
   "workflow": {
     "order": [
       "receive_user_updates",
+      "wait_for_materials_complete_signal",
+      "ask_previous_plan_statuses",
+      "wait_for_all_status_answers",
       "draft_ppt",
       "wait_for_ppt_confirmation",
       "save_pptx_and_pdf",
+      "save_confirmed_plan_snapshot",
       "update_local_markdown",
       "wait_for_document_confirmation",
       "commit_and_push"
@@ -34,7 +38,17 @@
     "require_both_report_files_saved_before_document_update": true,
     "require_document_confirmation_before_commit_and_push": true,
     "approval_scope": "current_file_content_and_meeting_date",
-    "invalidate_approval_when_content_changes": true
+    "invalidate_approval_when_content_changes": true,
+    "materials_complete_signal": "材料发完，开始制作",
+    "require_numbered_status_question_after_materials_complete": true,
+    "require_all_previous_task_statuses_before_draft": true,
+    "status_choices": [
+      "已完成",
+      "正在推进",
+      "受阻"
+    ],
+    "do_not_infer_missing_status": true,
+    "status_answers_do_not_replace_ppt_or_document_confirmation": true
   },
   "progress_document": {
     "local_repository": "D:\\D盘桌面文件夹\\项目资料\\usmile联合实验室\\进度安排\\UnitedLab_HITsz_Usmile",
@@ -58,7 +72,7 @@
     "max_conflict_retries": 3
   },
   "presentation": {
-    "reference_template": "D:\\D盘桌面文件夹\\项目资料\\usmile联合实验室\\周会汇报材料\\261130例会\\261130汇报.pptx",
+    "reference_template": "D:\\Chatgpt_projects\\cracker-usmile\\skill-drafts\\lab-weekly-report\\assets\\weekly-reference.pptx",
     "bundled_reference_template": "assets/weekly-reference.pptx",
     "follow_existing_layout": true,
     "slide_count": 4,
@@ -74,7 +88,40 @@
     "pdf_filename_pattern": "{YYMMDD}汇报.pdf",
     "export_pdf_from_approved_pptx": true,
     "require_visual_review": true,
-    "upload_to_github": false
+    "upload_to_github": false,
+    "template_priority": [
+      "user_explicit_updated_template",
+      "configured_workspace_template",
+      "bundled_reference_template"
+    ],
+    "first_slide": {
+      "source": "previous_meeting_latest_confirmed_slide_4",
+      "copy_fields": [
+        "序号",
+        "项目",
+        "工作安排",
+        "执行人",
+        "预计时间"
+      ],
+      "preserve_original_wording_numbering_and_order": true,
+      "status_column": "完成情况",
+      "status_choices": [
+        "已完成",
+        "正在推进",
+        "受阻"
+      ],
+      "require_explicit_user_status_answers": true,
+      "keep_existing_table_framework_and_format": true
+    },
+    "third_slide": {
+      "number": 3,
+      "default_body_mode": "preserve_template_exactly",
+      "allowed_default_edit": "existing_weekly_footer_date_text_only",
+      "body_micro_edit_requires_explicit_request_during_intake": true,
+      "preserve_framework_format_objects_and_dependencies": true,
+      "allow_rebuild_or_relayout": false,
+      "guard": "scripts/weekly_tasks.py audit-overview"
+    }
   },
   "write_policy": {
     "formal_report_files_only": [
@@ -88,8 +135,25 @@
     "create_backups_in_user_folders": false,
     "create_alternate_checkout": false,
     "temporary_work": "system_temp_or_session_workspace",
-    "on_path_or_permission_error": "report_and_stop_affected_step"
+    "on_path_or_permission_error": "report_and_stop_affected_step",
+    "allowed_plan_history_state_file": "D:\\Chatgpt_projects\\cracker-usmile\\.skill-state\\lab-weekly-report\\plans.json",
+    "allow_only_configured_plan_history_write": true
   },
   "persist_run_config_outside_skill": false,
-  "create_scheduled_automation": false
+  "create_scheduled_automation": false,
+  "plan_history": {
+    "state_file": "D:\\Chatgpt_projects\\cracker-usmile\\.skill-state\\lab-weekly-report\\plans.json",
+    "key": "meeting_date",
+    "source_slide": 4,
+    "preserve_numbered_tasks_and_table_xml": true,
+    "save_draft_on_explicit_user_plan_change": true,
+    "save_draft_when_slide_4_changes": true,
+    "save_confirmed_after_pptx_and_pdf_archived": true,
+    "keep_draft_and_confirmed_separate": true,
+    "preserve_revision_history": true,
+    "previous_meeting_selection": "most_recent_earlier_confirmed_meeting",
+    "ask_if_newer_unconfirmed_plan_exists": true,
+    "create_scheduled_automation": false,
+    "publish_cache_to_github": false
+  }
 }

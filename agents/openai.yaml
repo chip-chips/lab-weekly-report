@@ -1,4 +1,4 @@
 interface:
   display_name: "联合实验室周报与周会汇报"
-  short_description: "成员信息先制成PPT供确认，确认后保存PPT和PDF，再确认文档并推送GitHub"
-  default_prompt: "使用 $lab-weekly-report，先根据我转发的成员信息制作PPT给我确认；确认后保存到指定例会目录并导出同名PDF，再更新本地进度文档给我确认，确认后提交并推送GitHub，不修改其他文件。"
+  short_description: "材料收齐后按序号确认状态，复用上周计划，保留第三页原版式，再制作周报"
+  default_prompt: "使用 $lab-weekly-report，接收我分批发送的成员信息；等我说“材料发完，开始制作”后，先按上周计划序号询问已完成、正在推进或受阻，再制作PPT供我确认。第三页默认只改页脚，确认后按原流程归档并更新进度文档。"
