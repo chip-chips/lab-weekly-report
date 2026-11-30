@@ -1,0 +1,4 @@
+interface:
+  display_name: "联合实验室周报与周会汇报"
+  short_description: "成员信息先制成PPT供确认，确认后保存PPT和PDF，再确认文档并推送GitHub"
+  default_prompt: "使用 $lab-weekly-report，先根据我转发的成员信息制作PPT给我确认；确认后保存到指定例会目录并导出同名PDF，再更新本地进度文档给我确认，确认后提交并推送GitHub，不修改其他文件。"

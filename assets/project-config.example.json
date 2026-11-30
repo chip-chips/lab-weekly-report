@@ -1,0 +1,95 @@
+{
+  "project_name": "usmile 联合实验室",
+  "timezone": "Asia/Shanghai",
+  "meeting": {
+    "weekday": "Monday",
+    "time": "14:00",
+    "report_period": "previous_complete_week",
+    "plan_period": "meeting_week",
+    "date_format": "YYMMDD"
+  },
+  "intake": {
+    "primary": "user_forwarded_member_updates",
+    "accepted": [
+      "forwarded_text",
+      "screenshots",
+      "attachments",
+      "post_meeting_user_updates"
+    ],
+    "read_live_chat": false,
+    "send_messages": false,
+    "use_simulated_updates_in_real_reports": false
+  },
+  "workflow": {
+    "order": [
+      "receive_user_updates",
+      "draft_ppt",
+      "wait_for_ppt_confirmation",
+      "save_pptx_and_pdf",
+      "update_local_markdown",
+      "wait_for_document_confirmation",
+      "commit_and_push"
+    ],
+    "require_ppt_confirmation_before_final_save": true,
+    "require_both_report_files_saved_before_document_update": true,
+    "require_document_confirmation_before_commit_and_push": true,
+    "approval_scope": "current_file_content_and_meeting_date",
+    "invalidate_approval_when_content_changes": true
+  },
+  "progress_document": {
+    "local_repository": "D:\\D盘桌面文件夹\\项目资料\\usmile联合实验室\\进度安排\\UnitedLab_HITsz_Usmile",
+    "relative_path": "usmile联合实验室项目进度.md",
+    "update_after": "approved_pptx_and_pdf_saved",
+    "review_before_publish": true
+  },
+  "git": {
+    "repository_url": "https://github.com/GuangYuPu/UnitedLab_HITsz_Usmile.git",
+    "repository_full_name": "GuangYuPu/UnitedLab_HITsz_Usmile",
+    "branch": "master",
+    "publish_progress_on_run": false,
+    "publish_after_document_confirmation": true,
+    "commit_message_format": "UpdateAtYYYYMMDD-HHmm",
+    "commit_timezone": "Asia/Shanghai",
+    "allowed_paths": [
+      "usmile联合实验室项目进度.md"
+    ],
+    "allow_force_push": false,
+    "auto_create_branch_or_pr": false,
+    "max_conflict_retries": 3
+  },
+  "presentation": {
+    "reference_template": "D:\\D盘桌面文件夹\\项目资料\\usmile联合实验室\\周会汇报材料\\261130例会\\261130汇报.pptx",
+    "bundled_reference_template": "assets/weekly-reference.pptx",
+    "follow_existing_layout": true,
+    "slide_count": 4,
+    "slide_order": [
+      "上周待办及完成情况",
+      "本周进度汇报",
+      "各子项目长期进度概览",
+      "下一阶段工作安排"
+    ],
+    "final_directory_root": "D:\\D盘桌面文件夹\\项目资料\\usmile联合实验室\\周会汇报材料",
+    "meeting_directory_pattern": "{YYMMDD}例会",
+    "pptx_filename_pattern": "{YYMMDD}汇报.pptx",
+    "pdf_filename_pattern": "{YYMMDD}汇报.pdf",
+    "export_pdf_from_approved_pptx": true,
+    "require_visual_review": true,
+    "upload_to_github": false
+  },
+  "write_policy": {
+    "formal_report_files_only": [
+      "{YYMMDD}汇报.pptx",
+      "{YYMMDD}汇报.pdf"
+    ],
+    "progress_document_only": "usmile联合实验室项目进度.md",
+    "allow_necessary_git_metadata_after_document_confirmation": true,
+    "modify_other_files_or_folders": false,
+    "create_runtime_config_or_logs_in_user_folders": false,
+    "create_backups_in_user_folders": false,
+    "create_alternate_checkout": false,
+    "temporary_work": "system_temp_or_session_workspace",
+    "on_path_or_permission_error": "report_and_stop_affected_step"
+  },
+  "persist_run_config_outside_skill": false,
+  "create_scheduled_automation": false
+}
