@@ -30,6 +30,7 @@
       "wait_for_ppt_confirmation",
       "save_pptx_and_pdf",
       "save_confirmed_plan_snapshot",
+      "sync_progress_document_with_remote",
       "update_local_markdown",
       "wait_for_document_confirmation",
       "commit_and_push"
@@ -54,7 +55,23 @@
     "local_repository": "D:\\D盘桌面文件夹\\项目资料\\usmile联合实验室\\进度安排\\UnitedLab_HITsz_Usmile",
     "relative_path": "usmile联合实验室项目进度.md",
     "update_after": "approved_pptx_and_pdf_saved",
-    "review_before_publish": true
+    "review_before_publish": true,
+    "pre_update_sync": {
+      "required": true,
+      "after": "approved_pptx_and_pdf_saved",
+      "before": "update_local_markdown",
+      "refresh_remote_head_and_full_target_file": true,
+      "pin_remote_commit_and_blob_sha": true,
+      "sync_target_file_only": true,
+      "preserve_local_changes_encoding_and_line_endings": true,
+      "three_way_merge_when_versions_differ": true,
+      "require_verified_base_for_automatic_merge": true,
+      "manual_merge_without_base": "require_explicit_user_resolution_of_all_differences",
+      "recheck_local_hash_and_remote_identity_before_write": true,
+      "on_conflict_or_remote_unavailable": "stop_document_update",
+      "max_retries": 3,
+      "whole_repository_worktree_updates": false
+    }
   },
   "git": {
     "repository_url": "https://github.com/GuangYuPu/UnitedLab_HITsz_Usmile.git",
@@ -130,6 +147,7 @@
     ],
     "progress_document_only": "usmile联合实验室项目进度.md",
     "allow_necessary_git_metadata_after_document_confirmation": true,
+    "allow_targeted_fetch_metadata_before_document_update": true,
     "modify_other_files_or_folders": false,
     "create_runtime_config_or_logs_in_user_folders": false,
     "create_backups_in_user_folders": false,
